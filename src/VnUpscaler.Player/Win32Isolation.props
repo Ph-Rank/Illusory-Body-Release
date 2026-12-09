@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <!-- Windows 11 24H2 is the first Windows version with Win32 app isolation. -->
+    <VnFileIsolationMinBuild>26100</VnFileIsolationMinBuild>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(VnTheOrderPlugin)' == 'true' Or '$(VnTheOrderTest)' == 'true'">
+    <DefineConstants>$(DefineConstants);VN_THE_ORDER_PLUGIN</DefineConstants>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(VnTheOrderPlugin)' == 'true' Or '$(VnTheOrderTest)' == 'true'">
+    <ClCompile><PreprocessorDefinitions>VN_THE_ORDER_PLUGIN;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+  </ItemDefinitionGroup>
+  <!-- The isolated lab package has its own data and registration. -->
+  <PropertyGroup Condition="'$(VnTheOrderTest)' == 'true'">
+    <DefineConstants>$(DefineConstants);VN_THE_ORDER_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(VnTheOrderTest)' == 'true'">
+    <ClCompile><PreprocessorDefinitions>VN_THE_ORDER_TEST;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+  </ItemDefinitionGroup>
+</Project>
